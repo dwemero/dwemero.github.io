@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Dwemero — Gamer co hraje podle vlastních pravidel</title>
-
-
-
 <style>
   :root{
     --bg:#0e0e10; --bg2:#141013; --card:#171214; --card2:#1e1517;
@@ -23,10 +20,10 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:system-ui,sans-serif; font-size:16px; line-height:1.55;
+    font-family:"Barlow",system-ui,sans-serif; font-size:16px; line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  h1,h2,h3,.display{font-family:sans-serif; line-height:1.12; margin:0; text-transform:uppercase; letter-spacing:.02em}
+  h1,h2,h3,.display{font-family:"Oswald","Barlow",sans-serif; line-height:1.12; margin:0; text-transform:uppercase; letter-spacing:.02em}
   a{color:var(--red)}
   button,select,input,textarea{font:inherit; color:inherit}
   button{cursor:pointer}
@@ -60,7 +57,7 @@
   .btn.ghost-dark{background:rgba(14,8,9,.78);border-color:rgba(232,224,208,.4);color:#f2ead8}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
   .stat{background:rgba(14,8,9,.8);border:1px solid rgba(255,36,36,.35);border-radius:14px;padding:14px 12px;text-align:center}
-  .stat b{display:block;font-family:sans-serif;font-size:clamp(1.25rem,4.5vw,1.8rem);color:#fff}
+  .stat b{display:block;font-family:"Oswald",sans-serif;font-size:clamp(1.25rem,4.5vw,1.8rem);color:#fff}
   .stat span{font-size:.82rem;color:#cbb9a6}
   .stats-note{font-size:.8rem;color:#a08b7a;margin:10px 2px 0}
 
@@ -80,7 +77,7 @@
   /* ---------- schedule ---------- */
   .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
   .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
-  .day .dname{font-family:sans-serif;font-weight:700;font-size:.95rem}
+  .day .dname{font-family:"Oswald",sans-serif;font-weight:700;font-size:.95rem}
   .day .dtime{color:var(--red);font-weight:700;font-size:.92rem;margin-top:4px}
   .day .dwhat{color:var(--ink);font-weight:600;font-size:.88rem;line-height:1.35;margin-top:6px;overflow-wrap:break-word}
   .day.off .dwhat{color:var(--muted);font-weight:400}
@@ -91,7 +88,7 @@
     text-transform:uppercase;color:#fff;background:var(--blood);border-radius:999px;padding:2px 9px}
   .next-stream{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
-  .next-stream b{font-family:sans-serif;font-size:1.15rem}
+  .next-stream b{font-family:"Oswald",sans-serif;font-size:1.15rem}
   .next-stream span{color:var(--muted)}
 
   /* ---------- game cards ---------- */
@@ -115,11 +112,8 @@
   .gcard .meta{font-size:.85rem;color:var(--muted)}
   .gcard .verdict{font-size:.9rem;font-weight:600;color:var(--ink)}
   .gcard .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .del{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);
-    background:transparent;color:var(--muted);font-size:.88rem;font-weight:600}
-  .del:hover{color:var(--red);border-color:var(--red)}
   .empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--muted)}
-  .empty b{color:var(--ink);display:block;font-family:sans-serif;font-size:1.1rem;margin-bottom:6px}
+  .empty b{color:var(--ink);display:block;font-family:"Oswald",sans-serif;font-size:1.1rem;margin-bottom:6px}
 
 
   .done-grid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}
@@ -134,17 +128,6 @@
   .gcard .levels b{color:var(--bone);font-weight:600}
   .gcard .note{font-size:.88rem;color:var(--amber)}
   .desc-missing{font-style:italic}
-  .card-btn{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);
-    background:transparent;color:var(--muted);font-size:.88rem;font-weight:600}
-  .card-btn:hover{color:var(--red);border-color:var(--red)}
-  .card-btn.danger:hover{color:var(--red);border-color:var(--red)}
-  .card-foot .spacer{flex:1}
-  .editor{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
-  .editor label{font-size:.85rem}
-  .editor textarea{min-height:78px}
-  .editor .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .editor-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .editor-actions .btn{min-height:40px;padding:7px 14px;font-size:.92rem}
 
   /* ---------- forms ---------- */
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
@@ -162,7 +145,7 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
   .toolbar .search{flex:1 1 200px}
   .toolbar select{flex:0 1 220px;width:auto}
-  .count{font-weight:700;font-family:sans-serif}
+  .count{font-weight:700;font-family:"Oswald",sans-serif}
 
   /* ---------- titles / bio ---------- */
   .title-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -200,7 +183,7 @@
   .donor-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;
     background:var(--input);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .donor-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:sans-serif;font-weight:700;background:var(--chip);color:var(--bone);border:1px solid var(--line)}
+    font-family:"Oswald",sans-serif;font-weight:700;background:var(--chip);color:var(--bone);border:1px solid var(--line)}
   .donor-row:first-child .donor-rank{background:linear-gradient(180deg,#ffb454,#a83212);border-color:var(--amber);color:#1a0d05}
   .donor-row:nth-child(2) .donor-rank{border-color:var(--bone);color:#fff}
   .donor-row:nth-child(3) .donor-rank{border-color:var(--rust);color:var(--amber)}
@@ -209,7 +192,7 @@
   .donor-bar{display:block;height:5px;margin-top:6px;border-radius:999px;background:var(--chip);overflow:hidden}
   .donor-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blood),var(--red))}
   .donor-row:first-child .donor-bar i{background:linear-gradient(90deg,var(--rust),var(--amber))}
-  .donor-amount{font-family:sans-serif;font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap}
+  .donor-amount{font-family:"Oswald",sans-serif;font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap}
   .donor-row.empty{border-style:dashed;background:transparent}
   .donor-row.empty .donor-name{color:var(--muted);font-weight:600}
   .donor-row.empty .donor-rank{color:var(--muted)}
@@ -399,50 +382,6 @@
       Zkus jinej název hry nebo zruš filter obtížnosti.
     </div>
 
-    <form class="panel" id="gameForm" style="margin-top:26px">
-      <h3 class="display" style="margin-bottom:6px">Přidat další dohranou hru</h3>
-      <p class="hint" style="margin:0 0 16px">Když dohraješ další hru, přidej ji sem — objeví se na konci seznamu.</p>
-      <div class="form-grid">
-        <div class="field">
-          <label for="gName">Název hry</label>
-          <input id="gName" required maxlength="80" placeholder="např. název, kterej jsi dohrál" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="gDiff">Obtížnost, na který jsi dohrál <small>(přesnej název ze hry, nepovinné)</small></label>
-          <input id="gDiff" maxlength="60" placeholder="např. Veteran, Nightmare, Hard…" autocomplete="off">
-          <span class="hint">Když ji necháš prázdnou, hra se označí jako „Obtížnost dohrání zatím nedoplněná“.</span>
-        </div>
-        <div class="field">
-          <label for="gGenre">Žánr <small>(nepovinný)</small></label>
-          <input id="gGenre" maxlength="40" placeholder="horor, RPG, střílečka…" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="gScore">Tvoje hodnocení 1 – 10 <small>(nepovinné)</small></label>
-          <input id="gScore" type="number" min="1" max="10" step="1" placeholder="8">
-        </div>
-        <div class="field">
-          <label for="gHours">Kolik hodin ti to trvalo <small>(nepovinné)</small></label>
-          <input id="gHours" type="number" min="0" step="0.5" placeholder="12">
-        </div>
-        <div class="field">
-          <label for="gVerdict">Verdikt</label>
-          <select id="gVerdict">
-            <option value="Doporučuju">Doporučuju</option>
-            <option value="Jen pro fanoušky žánru">Jen pro fanoušky žánru</option>
-            <option value="Průměr">Průměr</option>
-            <option value="Nedoporučuju">Nedoporučuju</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="gDesc">Detailní popis <small>— co bylo nejlepší, nejtěžší moment, jestli by sis to zahrál znova</small></label>
-          <textarea id="gDesc" maxlength="600" placeholder="Pár vět vlastníma slovama. Tohle diváka zaujme víc než samotnej název hry."></textarea>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn primary" type="submit">Přidat hru na stránku</button>
-        <span class="hint">Doplněný údaje zůstanou jen v týhle záložce — proto si celej seznam zkopíruj nebo stáhni a pošli Wally.</span>
-      </div>
-    </form>
   </section>
 
   <!-- Názvy streamů -->
@@ -1450,48 +1389,14 @@
   var done = SEED.map(function(g, i){
     return { seq: i + 1, name: g.name, status: g.status, diff: g.diff, levels: g.levels,
              note: g.note, source: g.source, ach100: !!g.ach100,
-             genre: "", score: "", hours: "", verdict: "", desc: "", added: false };
+             genre: "", score: "", hours: "", verdict: "", desc: "" };
   });
-  var editing = -1;
   var doneGrid = document.getElementById("doneGrid");
   var doneEmpty = document.getElementById("doneEmpty");
   var doneCount = document.getElementById("doneCount");
-  var VERDICTS = ["Doporučuju", "Jen pro fanoušky žánru", "Průměr", "Nedoporučuju"];
 
   function norm(s){
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }
-  function options(list, current, emptyLabel){
-    var out = '<option value="">' + esc(emptyLabel) + "</option>";
-    list.forEach(function(v){
-      out += '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + ">" + esc(v) + "</option>";
-    });
-    return out;
-  }
-  function editorHtml(g){
-    return '<div class="editor">' +
-      (g.status === "none"
-        ? '<div class="field"><label>Obtížnost</label><span class="hint">Hra volbu obtížnosti nemá.</span></div>'
-        : '<div class="field"><label>Obtížnost, na který jsi dohrál (přesnej název ze hry)</label>' +
-          '<input class="ed-diff" maxlength="60" value="' + esc(g.diff) + '" placeholder="např. Veteran, Nightmare, Hard…"></div>') +
-      '<div class="field"><label>Detailní popis</label>' +
-        '<textarea class="ed-desc" maxlength="600" placeholder="Co bylo nejlepší, nejtěžší moment, jestli by sis to zahrál znova…">' + esc(g.desc) + "</textarea></div>" +
-      '<div class="row">' +
-        '<div class="field"><label>Hodnocení 1 – 10</label>' +
-          '<input class="ed-score" type="number" min="1" max="10" step="1" value="' + esc(g.score) + '" placeholder="8"></div>' +
-        '<div class="field"><label>Hodin hraní</label>' +
-          '<input class="ed-hours" type="number" min="0" step="0.5" value="' + esc(g.hours) + '" placeholder="12"></div>' +
-      "</div>" +
-      '<div class="row">' +
-        '<div class="field"><label>Žánr</label>' +
-          '<input class="ed-genre" maxlength="40" value="' + esc(g.genre) + '" placeholder="horor, RPG…"></div>' +
-        '<div class="field"><label>Verdikt</label>' +
-          '<select class="ed-verdict">' + options(VERDICTS, g.verdict, "— bez verdiktu —") + "</select></div>" +
-      "</div>" +
-      '<div class="editor-actions">' +
-        '<button class="btn primary" type="button" data-save>Uložit</button>' +
-        '<button class="btn" type="button" data-cancel>Zrušit</button>' +
-      "</div></div>";
   }
   function statusBadges(g){
     var out = "";
@@ -1511,11 +1416,10 @@
     if (g.score) out += '<span class="badge score">' + esc(g.score) + " / 10</span>";
     return out;
   }
-  function cardHtml(g, idx){
+  function cardHtml(g){
     var meta = [];
     if (g.hours) meta.push(g.hours + " hodin hraní");
     if (g.genre) meta.push(g.genre);
-    var filled = !!(g.desc || g.score || g.verdict);
     return '<article class="gcard"><h3><span class="num">' + g.seq + ".</span>" + esc(g.name) + "</h3>" +
       '<div class="badges">' + statusBadges(g) + "</div>" +
       (g.levels ? '<div class="levels"><b>Stupně ve hře:</b> ' + esc(g.levels) + "</div>" : "") +
@@ -1523,14 +1427,7 @@
       (meta.length ? '<div class="meta">' + esc(meta.join(" · ")) + "</div>" : "") +
       (g.desc ? "<p>" + esc(g.desc) + "</p>"
               : '<p class="desc-missing">Popis zatím nedoplněnej.</p>') +
-      '<div class="card-foot">' +
-        (g.verdict ? '<span class="verdict">' + esc(g.verdict) + "</span>" : "") +
-        '<span class="spacer"></span>' +
-        '<button class="card-btn" type="button" data-edit="' + idx + '">' +
-          (filled ? "Upravit" : "Doplnit popis") + "</button>" +
-        (g.added ? '<button class="card-btn danger" type="button" data-del="' + idx + '">Odebrat</button>' : "") +
-      "</div>" +
-      (editing === idx ? editorHtml(g) : "") +
+      (g.verdict ? '<div class="card-foot"><span class="verdict">' + esc(g.verdict) + "</span></div>" : "") +
       "</article>";
   }
   function renderDone(){
@@ -1557,75 +1454,8 @@
       (items.length !== done.length ? " (zobrazeno " + items.length + ")" : "") +
       " · doložená obtížnost: " + nDone + " · bez volby: " + nNone + " · nedohraná: " + nUnfinished + " · nedoplněná: " + nUnknown;
     doneEmpty.style.display = items.length ? "none" : "";
-    doneGrid.innerHTML = items.map(function(it){ return cardHtml(it.g, it.idx); }).join("");
+    doneGrid.innerHTML = items.map(function(it){ return cardHtml(it.g); }).join("");
   }
-  doneGrid.addEventListener("click", function(e){
-    var editBtn = e.target.closest("[data-edit]");
-    var delBtn = e.target.closest("[data-del]");
-    var saveBtn = e.target.closest("[data-save]");
-    var cancelBtn = e.target.closest("[data-cancel]");
-    if (editBtn){
-      editing = editing === Number(editBtn.getAttribute("data-edit")) ? -1 : Number(editBtn.getAttribute("data-edit"));
-      renderDone();
-      if (editing !== -1){
-        var sel = doneGrid.querySelector(".editor .ed-diff") || doneGrid.querySelector(".editor .ed-desc");
-        if (sel) sel.focus();
-      }
-      return;
-    }
-    if (cancelBtn){ editing = -1; renderDone(); return; }
-    if (saveBtn && editing !== -1){
-      var card = saveBtn.closest(".gcard"), g = done[editing];
-      var diffInput = card.querySelector(".ed-diff");
-      if (diffInput){
-        g.diff = diffInput.value.trim();
-        if (g.status !== "none") g.status = g.diff ? "done" : (g.status === "verify" || g.status === "unfinished" ? g.status : "unknown");
-        if (g.diff && !g.source) g.source = "doplněno na stránce";
-      }
-      g.desc = card.querySelector(".ed-desc").value.trim();
-      g.score = card.querySelector(".ed-score").value;
-      g.hours = card.querySelector(".ed-hours").value;
-      g.genre = card.querySelector(".ed-genre").value.trim();
-      g.verdict = card.querySelector(".ed-verdict").value;
-      editing = -1;
-      renderDone();
-      showToast("„" + g.name + "“ uložená. Když doplníš víc, zkopíruj seznam a pošli ho Wally.");
-      return;
-    }
-    if (delBtn){
-      var removed = done.splice(Number(delBtn.getAttribute("data-del")), 1)[0];
-      editing = -1;
-      renderDone();
-      showToast("„" + removed.name + "“ odebraná.");
-    }
-  });
-  document.getElementById("gameForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = document.getElementById("gName").value.trim();
-    if (!name) return;
-    var seq = done.reduce(function(m, g){ return Math.max(m, g.seq); }, 0) + 1;
-    var newDiff = document.getElementById("gDiff").value.trim();
-    done.push({
-      seq: seq, name: name,
-      status: newDiff ? "done" : "unknown",
-      diff: newDiff, levels: "", note: "", source: newDiff ? "doplněno na stránce" : "", ach100: false,
-      genre: document.getElementById("gGenre").value.trim(),
-      score: document.getElementById("gScore").value,
-      hours: document.getElementById("gHours").value,
-      verdict: document.getElementById("gVerdict").value,
-      desc: document.getElementById("gDesc").value.trim(),
-      added: true
-    });
-    this.reset();
-    document.getElementById("doneSearch").value = "";
-    document.getElementById("doneFilter").value = "all";
-    document.getElementById("doneSort").value = "order";
-    editing = -1;
-    renderDone();
-    showToast("„" + name + "“ je na konci seznamu. Nezapomeň si seznam zkopírovat.");
-    var last = doneGrid.lastElementChild;
-    if (last) last.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
   document.getElementById("doneSearch").addEventListener("input", renderDone);
   document.getElementById("doneFilter").addEventListener("change", renderDone);
   document.getElementById("doneSort").addEventListener("change", renderDone);
