@@ -1,0 +1,180 @@
+name: Aktualizace Twitch statistik
+
+on:
+  schedule:
+    # Denně v 05:17 UTC (06:17, resp. 07:17 v Praze podle letního času).
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-twitch-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Načíst statistiky a commitnout
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Načíst sledující a klipy z Twitch API
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          LOGIN = "dwemero"
+          client_id = os.environ.get("TWITCH_CLIENT_ID", "").strip()
+          client_secret = os.environ.get("TWITCH_CLIENT_SECRET", "").strip()
+          if not client_id or not client_secret:
+              raise SystemExit("Chybí secret TWITCH_CLIENT_ID nebo TWITCH_CLIENT_SECRET.")
+
+          def request_json(url, headers=None, data=None):
+              request = urllib.request.Request(
+                  url,
+                  data=data,
+                  headers=headers or {},
+                  method="POST" if data is not None else "GET",
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", "replace")[:300]
+                  raise SystemExit(f"Twitch API vrátilo HTTP {error.code}: {body}")
+
+          token_form = urllib.parse.urlencode(
+              {
+                  "client_id": client_id,
+                  "client_secret": client_secret,
+                  "grant_type": "client_credentials",
+              }
+          ).encode("utf-8")
+          token = request_json(
+              "https://id.twitch.tv/oauth2/token",
+              {"Content-Type": "application/x-www-form-urlencoded"},
+              token_form,
+          )["access_token"]
+          headers = {
+              "Client-Id": client_id,
+              "Authorization": f"Bearer {token}",
+          }
+
+          def helix(path, params):
+              query = urllib.parse.urlencode(params)
+              return request_json(f"https://api.twitch.tv/helix/{path}?{query}", headers)
+
+          users = helix("users", {"login": LOGIN}).get("data", [])
+          if not users:
+              raise SystemExit(f"Uživatel {LOGIN} nebyl na Twitchi nalezen.")
+          user = users[0]
+          broadcaster_id = user["id"]
+
+          followers = int(
+              helix("channels/followers", {"broadcaster_id": broadcaster_id})["total"]
+          )
+
+          clip_ids = set()
+          cursor = None
+          while True:
+              params = {"broadcaster_id": broadcaster_id, "first": "100"}
+              if cursor:
+                  params["after"] = cursor
+              page = helix("clips", params)
+              for clip in page.get("data", []):
+                  clip_ids.add(clip["id"])
+              cursor = page.get("pagination", {}).get("cursor")
+              if not cursor:
+                  break
+          clips = len(clip_ids)
+
+          def format_followers(count):
+              if count >= 1_000_000:
+                  value = f"{count / 1_000_000:.1f}".replace(".", ",").removesuffix(",0")
+                  return f"{value} mil."
+              if count >= 1_000:
+                  value = f"{count / 1_000:.1f}".replace(".", ",").removesuffix(",0")
+                  return f"{value} tis."
+              return str(count)
+
+          def format_count(count):
+              return f"{count:,}".replace(",", " ")
+
+          now = datetime.now(ZoneInfo("Europe/Prague"))
+          followers_display = format_followers(followers)
+          clips_display = format_count(clips)
+          date_display = f"{now.day}. {now.month}. {now.year}"
+
+          stats = {
+              "login": user["login"],
+              "display_name": user["display_name"],
+              "broadcaster_id": broadcaster_id,
+              "followers": followers,
+              "followers_display": followers_display,
+              "clips": clips,
+              "updated_at": now.isoformat(timespec="seconds"),
+              "source": "Twitch Helix API",
+          }
+
+          index_path = Path("index.html")
+          html = index_path.read_text(encoding="utf-8")
+          replacements = [
+              (
+                  r'(<div class="stat"><b>)[^<]+(</b><span>sledujících na Twitchi</span></div>)',
+                  rf"\g<1>{followers_display}\g<2>",
+                  "počet sledujících",
+              ),
+              (
+                  r'(<div class="stat"><b>)[^<]+(</b><span>klipů ze streamů</span></div>)',
+                  rf"\g<1>{clips_display}\g<2>",
+                  "počet klipů",
+              ),
+              (
+                  r"(stav k )\d{1,2}\. \d{1,2}\. \d{4}",
+                  rf"\g<1>{date_display}",
+                  "datum stavu statistik",
+              ),
+          ]
+          for pattern, replacement, label in replacements:
+              html, count = re.subn(pattern, replacement, html, count=1)
+              if count != 1:
+                  raise SystemExit(
+                      f"V index.html se nenašel vzor pro {label}; nic se nezapisuje."
+                  )
+
+          Path("stats.json").write_text(
+              json.dumps(stats, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          index_path.write_text(html, encoding="utf-8")
+          print(
+              f"Sledující: {followers} ({followers_display}), "
+              f"klipy: {clips}, stav k {date_display}."
+          )
+          PY
+
+      - name: Commitnout změny
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json index.html
+          if git diff --cached --quiet; then
+            echo "Žádné změny, commit se nevytváří."
+            exit 0
+          fi
+          git commit -m "Aktualizace Twitch statistik"
+          git push
