@@ -20,10 +20,10 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Barlow",system-ui,sans-serif; font-size:16px; line-height:1.55;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:16px; line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  h1,h2,h3,.display{font-family:"Oswald","Barlow",sans-serif; line-height:1.12; margin:0; text-transform:uppercase; letter-spacing:.02em}
+  h1,h2,h3,.display{font-family:"Arial Narrow",system-ui,sans-serif; line-height:1.12; margin:0; text-transform:uppercase; letter-spacing:.02em}
   a{color:var(--red)}
   button,select,input,textarea{font:inherit; color:inherit}
   button{cursor:pointer}
@@ -57,7 +57,7 @@
   .btn.ghost-dark{background:rgba(14,8,9,.78);border-color:rgba(232,224,208,.4);color:#f2ead8}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
   .stat{background:rgba(14,8,9,.8);border:1px solid rgba(255,36,36,.35);border-radius:14px;padding:14px 12px;text-align:center}
-  .stat b{display:block;font-family:"Oswald",sans-serif;font-size:clamp(1.25rem,4.5vw,1.8rem);color:#fff}
+  .stat b{display:block;font-family:"Arial Narrow",system-ui,sans-serif;font-size:clamp(1.25rem,4.5vw,1.8rem);color:#fff}
   .stat span{font-size:.82rem;color:#cbb9a6}
   .stats-note{font-size:.8rem;color:#a08b7a;margin:10px 2px 0}
 
@@ -77,7 +77,7 @@
   /* ---------- schedule ---------- */
   .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
   .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
-  .day .dname{font-family:"Oswald",sans-serif;font-weight:700;font-size:.95rem}
+  .day .dname{font-family:"Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:.95rem}
   .day .dtime{color:var(--red);font-weight:700;font-size:.92rem;margin-top:4px}
   .day .dwhat{color:var(--ink);font-weight:600;font-size:.88rem;line-height:1.35;margin-top:6px;overflow-wrap:break-word}
   .day.off .dwhat{color:var(--muted);font-weight:400}
@@ -88,7 +88,7 @@
     text-transform:uppercase;color:#fff;background:var(--blood);border-radius:999px;padding:2px 9px}
   .next-stream{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
-  .next-stream b{font-family:"Oswald",sans-serif;font-size:1.15rem}
+  .next-stream b{font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.15rem}
   .next-stream span{color:var(--muted)}
 
   /* ---------- game cards ---------- */
@@ -113,7 +113,7 @@
   .gcard .verdict{font-size:.9rem;font-weight:600;color:var(--ink)}
   .gcard .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--muted)}
-  .empty b{color:var(--ink);display:block;font-family:"Oswald",sans-serif;font-size:1.1rem;margin-bottom:6px}
+  .empty b{color:var(--ink);display:block;font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.1rem;margin-bottom:6px}
 
 
   .done-grid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}
@@ -145,7 +145,7 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
   .toolbar .search{flex:1 1 200px}
   .toolbar select{flex:0 1 220px;width:auto}
-  .count{font-weight:700;font-family:"Oswald",sans-serif}
+  .count{font-weight:700;font-family:"Arial Narrow",system-ui,sans-serif}
 
   /* ---------- titles / bio ---------- */
   .title-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -183,7 +183,7 @@
   .donor-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;
     background:var(--input);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .donor-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:"Oswald",sans-serif;font-weight:700;background:var(--chip);color:var(--bone);border:1px solid var(--line)}
+    font-family:"Arial Narrow",system-ui,sans-serif;font-weight:700;background:var(--chip);color:var(--bone);border:1px solid var(--line)}
   .donor-row:first-child .donor-rank{background:linear-gradient(180deg,#ffb454,#a83212);border-color:var(--amber);color:#1a0d05}
   .donor-row:nth-child(2) .donor-rank{border-color:var(--bone);color:#fff}
   .donor-row:nth-child(3) .donor-rank{border-color:var(--rust);color:var(--amber)}
@@ -192,13 +192,47 @@
   .donor-bar{display:block;height:5px;margin-top:6px;border-radius:999px;background:var(--chip);overflow:hidden}
   .donor-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blood),var(--red))}
   .donor-row:first-child .donor-bar i{background:linear-gradient(90deg,var(--rust),var(--amber))}
-  .donor-amount{font-family:"Oswald",sans-serif;font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap}
+  .donor-amount{font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap}
   .donor-row.empty{border-style:dashed;background:transparent}
   .donor-row.empty .donor-name{color:var(--muted);font-weight:600}
   .donor-row.empty .donor-rank{color:var(--muted)}
   .donor-row.empty .donor-amount{color:var(--muted);font-size:.95rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
   .donor-note{margin:-4px 0 14px;color:var(--muted);font-size:.85rem}
   .donor-note[hidden]{display:none}
+  /* ---------- army ---------- */
+  .army-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+  .army-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .army-card h3{color:#fff;font-size:1.25rem;margin-bottom:12px}
+  .army-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .army-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .army-steps li:first-child{padding-top:2px}
+  .army-steps li:last-child{border-bottom:0;padding-bottom:2px}
+  .army-num{width:40px;height:40px;border:1px solid var(--red);border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-family:"Arial Narrow",system-ui,sans-serif;font-weight:700;
+    color:#fff;background:var(--blood)}
+  .army-steps b{display:block;color:#fff;font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.05rem;
+    text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px}
+  .army-steps p{margin:0;color:var(--muted);font-size:.96rem}
+  .army-fair{margin-top:14px;background:var(--input);border:1px solid var(--red);border-radius:16px;
+    padding:18px 22px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+  .army-fair b{font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.2rem;color:#fff;text-transform:uppercase}
+  .army-fair span{color:var(--muted)}
+  .army-ladder{display:flex;flex-direction:column;justify-content:center;gap:0}
+  .army-rung{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px dashed var(--line)}
+  .army-rung:last-of-type{border-bottom:0}
+  .army-chevrons{display:flex;flex-direction:column;gap:2px;width:34px;flex:none;align-items:center}
+  .army-chevrons i{display:block;width:26px;height:9px;background:var(--rust);
+    clip-path:polygon(50% 0,100% 100%,78% 100%,50% 38%,22% 100%,0 100%)}
+  .army-rung.top .army-chevrons i{background:var(--amber)}
+  .army-rung .rname{font-family:"Arial Narrow",system-ui,sans-serif;font-weight:600;color:var(--bone);font-size:1.02rem}
+  .army-rung.top .rname{color:#fff;font-size:1.18rem}
+  .army-rung .rnote{margin-left:auto;color:var(--muted);font-size:.85rem;text-align:right}
+  .army-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  @media (max-width:760px){
+    .army-grid{grid-template-columns:1fr}
+    .army-rung .rnote{display:none}
+  }
   footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted)}
   .handles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .handle{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600;color:var(--ink)}
@@ -253,6 +287,7 @@
     <a href="#setup">PC SETUP</a>
     <a href="#donate">Donate</a>
     <a href="#dohrane">Dohrané hry</a>
+    <a href="#army">Army</a>
     <a href="#nazvy">Názvy streamů</a>
   </div>
 </nav>
@@ -382,6 +417,74 @@
       Zkus jinej název hry nebo zruš filter obtížnosti.
     </div>
 
+  </section>
+
+  <!-- Army -->
+  <section id="army">
+    <div class="sec-head">
+      <h2>Army — hodnosti za dohrané hry</h2>
+      <p>Army jsem vymyslel pro lidi, co chtěli nějakou výzvu. Nejde jen o seznam dohraných her — podle toho, co a na jaké úrovni dohraješ, plníš mise, povyšuješ v hodnostech a sbíráš medaile. Celý systém běží na Discordu <b>Klub Vemena</b> v kategorii 🔰Army.</p>
+    </div>
+    <div class="army-grid">
+      <div class="army-card">
+        <h3>Jak to funguje</h3>
+        <ol class="army-steps">
+          <li>
+            <span class="army-num" aria-hidden="true">1</span>
+            <div><b>Plníš mise</b>
+            <p>Každá mise je výzva navázaná na dohrání hry — záleží i na tom, na jaké úrovni ji zvládneš.</p></div>
+          </li>
+          <li>
+            <span class="army-num" aria-hidden="true">2</span>
+            <div><b>Povyšuješ v hodnostech</b>
+            <p>Za splněné mise postupuješ podle podmínek rank-upu, od Vojína až po Armádního generála.</p></div>
+          </li>
+          <li>
+            <span class="army-num" aria-hidden="true">3</span>
+            <div><b>Sbíráš medaile</b>
+            <p>K hodnostem patří medaile, symboly a vlastní vojenský profil. A kdo se na to vykašle, skončí s dezertérským rankem.</p></div>
+          </li>
+        </ol>
+        <div class="army-tags">
+          <span class="badge">Hodnosti</span>
+          <span class="badge">Rank-up podmínky</span>
+          <span class="badge">Vojenské profily</span>
+          <span class="badge">Medaile</span>
+          <span class="badge">Symboly</span>
+          <span class="badge">Dezertérské ranky</span>
+        </div>
+      </div>
+      <div class="army-card army-ladder" aria-label="Žebřík hodností od Vojína po Armádního generála">
+        <h3>Od Vojína po generála</h3>
+        <div class="army-rung top">
+          <span class="army-chevrons" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="rname">Armádní generál</span>
+          <span class="rnote">vrchol žebříku</span>
+        </div>
+        <div class="army-rung">
+          <span class="army-chevrons" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="rname">Další hodnosti</span>
+          <span class="rnote">podle splněných misí</span>
+        </div>
+        <div class="army-rung">
+          <span class="army-chevrons" aria-hidden="true"><i></i><i></i></span>
+          <span class="rname">Postup krok za krokem</span>
+          <span class="rnote">žádné zkratky</span>
+        </div>
+        <div class="army-rung">
+          <span class="army-chevrons" aria-hidden="true"><i></i></span>
+          <span class="rname">Vojín</span>
+          <span class="rnote">tady začíná každý</span>
+        </div>
+        <div class="link-row" style="margin-top:16px">
+          <a class="btn primary" href="https://discord.gg/XFY84wJGnz" target="_blank" rel="noopener">Discord server</a>
+        </div>
+      </div>
+    </div>
+    <div class="army-fair">
+      <b>Pravidla platí pro všechny stejně</b>
+      <span>I pro mě. Hodnost si nikdo nedal jen tak — ani já, ani nikdo jiný. Všechno je podle misí, které člověk opravdu dokončil.</span>
+    </div>
   </section>
 
   <!-- Názvy streamů -->
